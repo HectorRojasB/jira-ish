@@ -1,8 +1,8 @@
 import { http } from "@/shared/api/http";
 
-export async function login(email: string, password: string) {
+export async function login(email: string, password: string, remember = false) {
     await http.get("/sanctum/csrf-cookie");
-    const { data } = await http.post("/api/login", { email, password });
+    const { data } = await http.post("/api/login", { email, password, remember });
     return data;
 }
 

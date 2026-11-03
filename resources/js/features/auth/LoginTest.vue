@@ -16,7 +16,7 @@ async function doLogin() {
 </script>
 
 <template>
-    <button @click="doLogin">Login</button>
+    <button @click="doLogin">Loginxx</button>
     <button @click="logout().then(() => (user = null))">Logout</button>
     <pre>{{ user ?? error }}</pre>
 </template>
