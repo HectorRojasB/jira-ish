@@ -1,14 +1,14 @@
-import type { InertiaLinkProps } from '@inertiajs/vue3';
 import type { LucideIcon } from '@lucide/vue';
+import type { RouteLocationRaw } from 'vue-router';
 
 export type BreadcrumbItem = {
     title: string;
-    href: NonNullable<InertiaLinkProps['href']>;
+    href: RouteLocationRaw;
 };
 
 export type NavItem = {
     title: string;
-    href: NonNullable<InertiaLinkProps['href']>;
+    href: RouteLocationRaw;
     icon?: LucideIcon;
     isActive?: boolean;
 };
