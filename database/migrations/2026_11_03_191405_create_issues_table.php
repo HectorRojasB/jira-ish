@@ -31,7 +31,10 @@ return new class extends Migration
             $table->unique(['project_id', 'number']);
             $table->index(['project_id', 'status_id', 'rank']);        // payload del tablero
             $table->index('assignee_id');
-            $table->fullText(['title', 'description']);
+
+            if (Schema::getConnection()->getDriverName() !== 'sqlite') {
+                $table->fullText(['title', 'description']);
+            }
         });
     }
 

@@ -2,6 +2,8 @@
 
 namespace App\Models;
 
+use Database\Factories\ProjectFactory;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
@@ -10,7 +12,8 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Project extends Model
 {
-    use SoftDeletes;
+    /** @use HasFactory<ProjectFactory> */
+    use HasFactory, SoftDeletes;
 
     protected $fillable = ['workspace_id', 'key', 'name', 'description', 'lead_id'];
 

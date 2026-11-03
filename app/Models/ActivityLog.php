@@ -2,11 +2,16 @@
 
 namespace App\Models;
 
+use Database\Factories\ActivityLogFactory;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class ActivityLog extends Model
 {
+    /** @use HasFactory<ActivityLogFactory> */
+    use HasFactory;
+
     protected $table = 'activity_log';
 
     public const UPDATED_AT = null; // append-only
